@@ -2,6 +2,7 @@ import { Routes, Route, Link } from 'react-router-dom'
 import Home from './pages/Home'
 import Topic from './pages/Topic'
 import Domain from './pages/Domain'
+import SkinSwitcher from './components/SkinSwitcher'
 
 export default function App() {
   return (
@@ -10,6 +11,7 @@ export default function App() {
         <Link to="/" className="font-mono text-sm" style={{ letterSpacing: 'var(--tracking-wide)' }}>
           CURIOSITY OS
         </Link>
+        <SkinSwitcher />
       </header>
 
       <main className="flex-1 relative">

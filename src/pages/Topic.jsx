@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useParams } from 'react-router-dom'
 import { explainTopic } from '../lib/groq'
+import { cacheTopic, getCachedTopic, recordVisit } from '../lib/store'
 import { domainAccentStyle } from '../data/domains'
 import HookCard from '../components/HookCard'
 import DepthSelector from '../components/DepthSelector'
@@ -35,16 +36,33 @@ export default function Topic() {
   const [activeWord, setActiveWord] = useState(null)
   const [activeSeed, setActiveSeed] = useState(null)
 
-  const load = useCallback(() => {
-    setStatus('loading')
-    setDepth('spark')
-    explainTopic(query)
-      .then((result) => {
-        setData(result)
-        setStatus('success')
-      })
-      .catch(() => setStatus('error'))
-  }, [query])
+  const load = useCallback(
+    (force = false) => {
+      setDepth('spark')
+      const slug = query.toLowerCase().trim()
+
+      if (!force) {
+        const cached = getCachedTopic(slug)
+        if (cached) {
+          setData(cached)
+          setStatus('success')
+          recordVisit({ topic: query, slug, domain: cached.domain })
+          return
+        }
+      }
+
+      setStatus('loading')
+      explainTopic(query)
+        .then((result) => {
+          setData(result)
+          setStatus('success')
+          cacheTopic(slug, result)
+          recordVisit({ topic: query, slug, domain: result.domain })
+        })
+        .catch(() => setStatus('error'))
+    },
+    [query],
+  )
 
   useEffect(() => {
     load()

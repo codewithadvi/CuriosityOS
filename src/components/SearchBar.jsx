@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { Search } from 'lucide-react'
+import { useRabbitHole } from '../context/RabbitHoleProvider'
 
 const EXAMPLES = [
   'how does an AC work',
@@ -22,7 +22,7 @@ export default function SearchBar({ scopedPrefix }) {
   const [query, setQuery] = useState('')
   const [placeholderIndex, setPlaceholderIndex] = useState(0)
   const [focused, setFocused] = useState(false)
-  const navigate = useNavigate()
+  const { dive } = useRabbitHole()
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -35,7 +35,7 @@ export default function SearchBar({ scopedPrefix }) {
     const finalQuery = topic ?? query
     if (!finalQuery.trim()) return
     const fullQuery = scopedPrefix ? `${finalQuery} (in the context of ${scopedPrefix})` : finalQuery
-    navigate(`/topic/${encodeURIComponent(fullQuery)}`)
+    dive(`/topic/${encodeURIComponent(fullQuery)}`)
   }
 
   return (

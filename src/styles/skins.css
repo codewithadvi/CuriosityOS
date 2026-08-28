@@ -1,0 +1,109 @@
+/* Skin system ------------------------------------------------------------
+   One content engine, many worlds. A skin is a bundle of design tokens
+   plus a texture layer and a type pairing. Switching skins = swapping
+   [data-skin] on <html>. Every component already reads these vars, so a
+   new world is a block here, not a refactor.
+
+   Tokens each skin must define:
+     --bg-void  --bg-surface  --bg-elevated
+     --text-primary  --text-secondary  --text-muted  --border
+     --brand-accent  --brand-accent-glow
+     --skin-serif  --skin-body  --skin-mono  --skin-display
+     --skin-radius  --skin-paper (background image / texture)
+--------------------------------------------------------------------------- */
+
+/* ---- ALIEN / ULTRA-MODERN (the original dark) ------------------------- */
+:root,
+[data-skin='void'] {
+  --bg-void: #0a0a0f;
+  --bg-surface: #111118;
+  --bg-elevated: #1a1a24;
+  --text-primary: #f0eee8;
+  --text-secondary: #9a98a0;
+  --text-muted: #4a4852;
+  --border: #2a2832;
+  --brand-accent: #6c63ff;
+  --brand-accent-glow: rgba(108, 99, 255, 0.15);
+
+  --skin-display: 'Fraunces', serif;
+  --skin-serif: 'Source Serif 4', serif;
+  --skin-body: 'Source Serif 4', serif;
+  --skin-mono: 'DM Mono', monospace;
+  --skin-radius: 16px;
+  --skin-paper: none;
+  --skin-paper-blend: normal;
+}
+
+/* ---- NEWSPRINT — 1920s broadsheet ----------------------------------- */
+[data-skin='newsprint'] {
+  --bg-void: #e9e3d5;
+  --bg-surface: #f3eee2;
+  --bg-elevated: #faf6ec;
+  --text-primary: #1c1a15;
+  --text-secondary: #4a4236;
+  --text-muted: #8c8271;
+  --border: #b8ac93;
+  --brand-accent: #1c1a15;
+  --brand-accent-glow: rgba(28, 26, 21, 0.08);
+
+  --skin-display: 'Fraunces', 'Times New Roman', serif;
+  --skin-serif: 'Source Serif 4', Georgia, serif;
+  --skin-body: 'Source Serif 4', Georgia, serif;
+  --skin-mono: 'DM Mono', monospace;
+  --skin-radius: 0px;
+  --skin-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  --skin-paper-blend: multiply;
+}
+
+/* ---- FIELD JOURNAL — amber, fossils, expedition notes -------------- */
+[data-skin='amber'] {
+  --bg-void: #17110a;
+  --bg-surface: #22190f;
+  --bg-elevated: #2e2213;
+  --text-primary: #f6e7c8;
+  --text-secondary: #c8a878;
+  --text-muted: #7e6647;
+  --border: #4a3820;
+  --brand-accent: #e8a13c;
+  --brand-accent-glow: rgba(232, 161, 60, 0.18);
+
+  --skin-display: 'Fraunces', serif;
+  --skin-serif: 'IM Fell English', 'Source Serif 4', serif;
+  --skin-body: 'Source Serif 4', serif;
+  --skin-mono: 'DM Mono', monospace;
+  --skin-radius: 4px;
+  --skin-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  --skin-paper-blend: overlay;
+}
+
+/* ---- shared skin plumbing ----------------------------------------- */
+body {
+  background-color: var(--bg-void);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* paper / texture overlay driven by the active skin */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background-image: var(--skin-paper);
+  background-repeat: repeat;
+  mix-blend-mode: var(--skin-paper-blend);
+  opacity: 0.9;
+}
+[data-skin='void'] body::before {
+  display: none;
+}
+
+.font-display {
+  font-family: var(--skin-display);
+}
+.font-body {
+  font-family: var(--skin-body);
+}
+.font-mono {
+  font-family: var(--skin-mono);
+}
