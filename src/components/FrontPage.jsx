@@ -16,20 +16,26 @@ export default function FrontPage() {
 
   useEffect(() => {
     let cancelled = false
-    lineup.forEach(({ topic, slug }) => {
-      const cached = getCachedTopic(slug)
-      if (cached) {
-        setStories((s) => ({ ...s, [slug]: cached }))
-        return
-      }
-      explainTopic(topic)
-        .then((data) => {
+    // Serial, not parallel: the free Groq tier has a tokens-per-minute
+    // ceiling that five concurrent explanation calls blow straight past.
+    ;(async () => {
+      for (const { topic, slug } of lineup) {
+        if (cancelled) return
+        const cached = getCachedTopic(slug)
+        if (cached) {
+          setStories((s) => ({ ...s, [slug]: cached }))
+          continue
+        }
+        try {
+          const data = await explainTopic(topic)
           if (cancelled) return
           cacheTopic(slug, data)
           setStories((s) => ({ ...s, [slug]: data }))
-        })
-        .catch(() => !cancelled && setStories((s) => ({ ...s, [slug]: 'error' })))
-    })
+        } catch {
+          if (!cancelled) setStories((s) => ({ ...s, [slug]: 'error' }))
+        }
+      }
+    })()
     return () => {
       cancelled = true
     }

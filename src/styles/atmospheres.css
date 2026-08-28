@@ -1,0 +1,244 @@
+/* ======================================================================
+   Domain atmospheres — the "wildly different worlds" layer.
+   Applied as `.atmo.theme-<domain>` on a fixed full-viewport element
+   that sits BEHIND page content (z-index 0; content is z-index 10).
+   Each world gets a signature gradient field, an animated wash, and a
+   decorative pseudo-element. Particles are added by <AtmosphereLayer>.
+   These deliberately ignore the active skin — the domain owns the mood.
+   ====================================================================== */
+
+.atmo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: background 1s ease;
+}
+.atmo::before,
+.atmo::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+}
+
+/* ---------- SPACE — galactic core ---------- */
+.atmo.theme-space {
+  background:
+    radial-gradient(ellipse 60% 45% at 30% 20%, rgba(120, 90, 255, 0.35), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 80%, rgba(255, 70, 180, 0.22), transparent 70%),
+    radial-gradient(circle at 50% 50%, #150d2e 0%, #05030c 75%);
+}
+.atmo.theme-space::before {
+  background: radial-gradient(circle at 68% 38%, rgba(255, 220, 160, 0.9), rgba(255, 160, 90, 0.15) 12%, transparent 24%);
+  filter: blur(2px);
+  animation: atmo-pulse 9s ease-in-out infinite;
+}
+.atmo.theme-space::after {
+  background: conic-gradient(from 0deg at 50% 50%, transparent, rgba(150, 120, 255, 0.14), transparent 40%);
+  animation: atmo-spin 60s linear infinite;
+}
+
+/* ---------- LIVING WORLD — deep jungle ---------- */
+.atmo.theme-life {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(180, 255, 120, 0.16), transparent 55%),
+    linear-gradient(180deg, #0a2a12 0%, #04160a 60%, #020a05 100%);
+}
+.atmo.theme-life::before {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.5) 0 8px, transparent 9px),
+    radial-gradient(circle at 70% 60%, rgba(0, 0, 0, 0.4) 0 14px, transparent 15px),
+    radial-gradient(circle at 40% 85%, rgba(0, 0, 0, 0.45) 0 10px, transparent 11px);
+  background-size: 340px 340px;
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+  animation: atmo-sway 14s ease-in-out infinite;
+}
+.atmo.theme-life::after {
+  background: radial-gradient(circle at 100% 100%, rgba(125, 219, 97, 0.28), transparent 45%);
+}
+
+/* ---------- HISTORY — blood, gold and embers ---------- */
+.atmo.theme-history {
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(220, 60, 30, 0.35), transparent 60%),
+    radial-gradient(ellipse at 50% -10%, rgba(255, 190, 90, 0.14), transparent 55%),
+    linear-gradient(180deg, #1a0d07 0%, #0c0503 100%);
+}
+.atmo.theme-history::before {
+  background: radial-gradient(circle at 50% 100%, rgba(255, 130, 40, 0.4), transparent 40%);
+  animation: atmo-pulse 5s ease-in-out infinite;
+}
+.atmo.theme-history::after {
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- BODY & MIND — neural pulse ---------- */
+.atmo.theme-body {
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(244, 63, 94, 0.24), transparent 60%),
+    linear-gradient(180deg, #1a0510 0%, #0a0207 100%);
+}
+.atmo.theme-body::before {
+  background-image:
+    linear-gradient(rgba(244, 63, 94, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 63, 94, 0.25) 1px, transparent 1px);
+  background-size: 46px 46px;
+  mask-image: radial-gradient(circle at 50% 45%, black, transparent 70%);
+  animation: atmo-pulse 3.5s ease-in-out infinite;
+}
+
+/* ---------- MATHEMATICS — the lattice ---------- */
+.atmo.theme-math {
+  background: linear-gradient(180deg, #05101a 0%, #02070c 100%);
+}
+.atmo.theme-math::before {
+  background-image:
+    linear-gradient(rgba(6, 182, 212, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.16) 1px, transparent 1px);
+  background-size: 30px 30px;
+  transform: perspective(500px) rotateX(45deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(180deg, transparent, black);
+}
+
+/* ---------- HOW THINGS WORK — blueprint ---------- */
+.atmo.theme-machines {
+  background: linear-gradient(180deg, #0a1420 0%, #060b12 100%);
+}
+.atmo.theme-machines::before {
+  background-image:
+    linear-gradient(rgba(255, 140, 60, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 140, 60, 0.1) 1px, transparent 1px),
+    linear-gradient(rgba(255, 140, 60, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 140, 60, 0.05) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+/* ---------- EARTH & GEOGRAPHY — strata ---------- */
+.atmo.theme-earth {
+  background:
+    linear-gradient(180deg, #0b1a2a 0%, #123 20%, #3a2a12 55%, #241608 80%, #120a04 100%);
+}
+.atmo.theme-earth::before {
+  background: radial-gradient(ellipse at 50% 0%, rgba(120, 190, 255, 0.18), transparent 45%);
+}
+
+/* ---------- ECONOMICS — the trading floor ---------- */
+.atmo.theme-economics {
+  background: linear-gradient(180deg, #04120c 0%, #020805 100%);
+}
+.atmo.theme-economics::before {
+  background-image: repeating-linear-gradient(90deg, rgba(16, 185, 129, 0.08) 0 2px, transparent 2px 60px);
+  animation: atmo-scan 8s linear infinite;
+}
+
+/* ---------- POLITICS — the chamber ---------- */
+.atmo.theme-politics {
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(59, 130, 246, 0.2), transparent 55%),
+    linear-gradient(180deg, #0a1020 0%, #05070d 100%);
+}
+.atmo.theme-politics::before {
+  background: conic-gradient(from 180deg at 50% 0%, transparent, rgba(59, 130, 246, 0.12), transparent 50%);
+}
+
+/* ---------- LANGUAGE — the scriptorium ---------- */
+.atmo.theme-language {
+  background: linear-gradient(180deg, #1a1206 0%, #0c0803 100%);
+}
+.atmo.theme-language::before {
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.02 0.12' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- CULTURE & IDEAS — the salon ---------- */
+.atmo.theme-culture {
+  background:
+    radial-gradient(ellipse at 30% 30%, rgba(236, 72, 153, 0.22), transparent 60%),
+    radial-gradient(ellipse at 75% 70%, rgba(167, 139, 250, 0.2), transparent 60%),
+    linear-gradient(180deg, #140a14 0%, #0a050a 100%);
+}
+.atmo.theme-culture::after {
+  background: conic-gradient(from 0deg, rgba(236, 72, 153, 0.12), rgba(167, 139, 250, 0.12), rgba(6, 182, 212, 0.12), rgba(236, 72, 153, 0.12));
+  animation: atmo-spin 40s linear infinite;
+}
+
+/* ---------- NATURAL SCIENCE — the reaction ---------- */
+.atmo.theme-science {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(0, 212, 170, 0.22), transparent 60%),
+    linear-gradient(180deg, #04120f 0%, #020807 100%);
+}
+.atmo.theme-science::before {
+  background: radial-gradient(circle at 50% 50%, rgba(0, 212, 170, 0.3), transparent 30%);
+  animation: atmo-pulse 6s ease-in-out infinite;
+}
+
+/* ---------- particles ---------- */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.particle-star {
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.6);
+  animation: p-twinkle var(--dur) ease-in-out var(--delay) infinite;
+}
+.particle-ember {
+  background: radial-gradient(circle, #ffd27a, #ff6a1f 60%, transparent);
+  animation: p-rise var(--dur) linear var(--delay) infinite;
+}
+.particle-spore {
+  background: radial-gradient(circle, rgba(200, 255, 150, 0.9), transparent 70%);
+  animation: p-float var(--dur) ease-in-out var(--delay) infinite;
+}
+.particle-dust {
+  background: rgba(255, 255, 255, 0.35);
+  animation: p-float var(--dur) linear var(--delay) infinite;
+}
+.particle-bubble {
+  background: transparent;
+  border: 1px solid rgba(0, 212, 170, 0.5);
+  animation: p-rise var(--dur) ease-in var(--delay) infinite;
+}
+
+@keyframes p-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+@keyframes p-rise {
+  0% { opacity: 0; transform: translate(0, 20vh) scale(0.6); }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift), -30vh) scale(1); }
+}
+@keyframes p-float {
+  0%, 100% { opacity: 0.2; transform: translate(0, 0); }
+  50% { opacity: 0.9; transform: translate(var(--drift), -24px); }
+}
+
+/* ---------- shared keyframes ---------- */
+@keyframes atmo-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+@keyframes atmo-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes atmo-sway {
+  0%, 100% { transform: translateX(-2%); }
+  50% { transform: translateX(2%); }
+}
+@keyframes atmo-scan {
+  to { background-position: 60px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atmo::before, .atmo::after { animation: none !important; }
+}

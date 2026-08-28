@@ -38,22 +38,34 @@ export default function Globe() {
       projection.current.rotate(rot.current)
       ctx.clearRect(0, 0, SIZE, SIZE)
 
+      // Earth palette — fixed, not skin-derived, so it always reads as a globe.
+      const OCEAN = '#14314f'
+      const OCEAN_RIM = '#0c2036'
+      const LAND_FILL = '#5b7a45'
+      const COAST = '#3c5230'
+      const VISITED = css('--brand-accent', '#c9a24a')
+
+      // ocean with a soft inner shading for roundness
+      ctx.save()
       ctx.beginPath()
       path({ type: 'Sphere' })
-      ctx.fillStyle = css('--bg-elevated', '#1a1a24')
+      const grad = ctx.createRadialGradient(SIZE * 0.4, SIZE * 0.38, SIZE * 0.1, SIZE / 2, SIZE / 2, SIZE / 2)
+      grad.addColorStop(0, '#1d4a70')
+      grad.addColorStop(1, OCEAN)
+      ctx.fillStyle = grad
       ctx.fill()
-      ctx.strokeStyle = css('--border', '#2a2832')
+      ctx.strokeStyle = OCEAN_RIM
+      ctx.lineWidth = 1.5
       ctx.stroke()
+      ctx.restore()
 
-      const accent = css('--brand-accent', '#6c63ff')
-      const line = css('--text-muted', '#4a4852')
       LAND.features.forEach((f) => {
         ctx.beginPath()
         path(f)
-        ctx.fillStyle = visitedRef.current.includes(String(f.id)) ? accent : css('--bg-surface', '#111118')
+        ctx.fillStyle = visitedRef.current.includes(String(f.id)) ? VISITED : LAND_FILL
         ctx.fill()
-        ctx.strokeStyle = line
-        ctx.lineWidth = 0.4
+        ctx.strokeStyle = COAST
+        ctx.lineWidth = 0.5
         ctx.stroke()
       })
 

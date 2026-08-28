@@ -15,6 +15,7 @@ import InYourLifeBox from '../components/InYourLifeBox'
 import ConnectedTopicsSection from '../components/ConnectedTopicsSection'
 import ResourceLinks from '../components/ResourceLinks'
 import TopicSkeleton from '../components/TopicSkeleton'
+import AtmosphereLayer from '../components/AtmosphereLayer'
 import ErrorCard from '../components/ErrorCard'
 import EtymologyPopup from '../components/EtymologyPopup'
 import TopicHeaderImage from '../components/TopicHeaderImage'
@@ -32,13 +33,13 @@ export default function Topic() {
 
   const [status, setStatus] = useState('loading') // loading | success | error
   const [data, setData] = useState(null)
-  const [depth, setDepth] = useState('spark')
+  const [depth, setDepth] = useState('understand')
   const [activeWord, setActiveWord] = useState(null)
   const [activeSeed, setActiveSeed] = useState(null)
 
   const load = useCallback(
     (force = false) => {
-      setDepth('spark')
+      setDepth('understand')
       const slug = query.toLowerCase().trim()
 
       if (!force) {
@@ -78,8 +79,9 @@ export default function Topic() {
   const termWords = data?.key_terms?.map((t) => t.term) ?? []
 
   return (
-    <div className="min-h-full px-6 py-16 relative z-10" style={wrapperStyle}>
-      <div className="max-w-3xl mx-auto">
+    <div className="min-h-full px-6 py-16 relative" style={wrapperStyle}>
+      {status === 'success' && data && <AtmosphereLayer domain={data.domain} />}
+      <div className="max-w-3xl mx-auto relative z-10">
         {status === 'loading' && <TopicSkeleton />}
         {status === 'error' && <ErrorCard onRetry={load} />}
         {status === 'success' && data && (

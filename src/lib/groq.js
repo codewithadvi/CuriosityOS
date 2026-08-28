@@ -1,7 +1,10 @@
 // Explain Engine — CuriosityOS_PRD.md §2.1 / §4.2
 
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions'
-const MODEL = 'llama-3.3-70b-versatile'
+// Groq retired the Llama 3.x line on this account. gpt-oss-120b is the
+// strongest chat model still available and supports strict JSON mode.
+// It is a reasoning model, so budget extra tokens for its scratch work.
+const MODEL = 'openai/gpt-oss-120b'
 
 const SYSTEM_PROMPT = `You are a brilliant, curious teacher who explains everything as if talking
 to a smart 18-year-old who is genuinely curious but was never taught this
@@ -69,7 +72,8 @@ async function callGroq(messages, options = {}) {
       model: MODEL,
       messages,
       temperature: 0.7,
-      max_tokens: 4096,
+      max_tokens: 4096, // Groq caps completion for this model/tier; 8k returns 413
+      response_format: { type: 'json_object' },
       ...options,
     }),
   })
@@ -183,18 +187,18 @@ export async function getMoreConnections(topic, exclude = []) {
     {
       role: 'system',
       content:
-        'You return ONLY a valid JSON array of exactly 5 short topic strings, each 2-6 words, ' +
-        'that a curious person could explore next after learning about the given topic. ' +
-        'No markdown, no preamble, no backticks — just the JSON array.',
+        'You return ONLY valid JSON of the form {"topics": ["...", "..."]} with exactly 5 short ' +
+        'topic strings, each 2-6 words, that a curious person could explore next after learning ' +
+        'about the given topic. No markdown, no preamble, no backticks.',
     },
     { role: 'user', content: `Topic: ${topic}.${excludeList}` },
   ]
 
   try {
-    const raw = await callGroq(messages, { max_tokens: 300 })
-    const cleaned = raw.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim()
-    const parsed = JSON.parse(cleaned)
-    return Array.isArray(parsed) ? parsed.filter((t) => typeof t === 'string') : []
+    const raw = await callGroq(messages, { max_tokens: 1200 })
+    const parsed = parseTopicJSON(raw)
+    const list = Array.isArray(parsed) ? parsed : parsed.topics
+    return Array.isArray(list) ? list.filter((t) => typeof t === 'string') : []
   } catch {
     return []
   }

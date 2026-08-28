@@ -5,6 +5,7 @@ import SearchBar from '../components/SearchBar'
 import TopicCard from '../components/TopicCard'
 import DomainAura from '../components/DomainAura'
 import StarField from '../components/StarField'
+import AtmosphereLayer from '../components/AtmosphereLayer'
 
 export default function Domain() {
   const { id } = useParams()
@@ -19,6 +20,7 @@ export default function Domain() {
       className={`domain-page ${domain.themeClass} min-h-full px-6 py-16 relative`}
       style={domainAccentStyle(domain.slug)}
     >
+      <AtmosphereLayer domain={domain.slug} />
       <DomainAura glow={`var(${domain.glowVar})`} slug={domain.slug} />
 
       {domain.themeClass === 'theme-machines' && <div className="dot-grid" />}
