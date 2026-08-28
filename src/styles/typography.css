@@ -1,0 +1,63 @@
+:root {
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --text-4xl: 3.75rem;
+  --text-hero: clamp(3rem, 8vw, 7rem);
+
+  --leading-tight: 1.15;
+  --leading-read: 1.75;
+  --leading-display: 1.05;
+
+  --tracking-tight: -0.03em;
+  --tracking-wide: 0.08em;
+}
+
+.font-display {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-display);
+}
+
+.font-body {
+  font-family: 'Source Serif 4', serif;
+  line-height: var(--leading-read);
+}
+
+.font-mono {
+  font-family: 'DM Mono', monospace;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.font-etymology {
+  font-family: 'IM Fell English', serif;
+}
+
+.has-etymology {
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--domain-accent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.1s ease;
+}
+.has-etymology:hover,
+.has-etymology:focus-visible {
+  color: var(--domain-accent);
+  outline: none;
+}
+
+.hook-line {
+  font-family: 'Fraunces', serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-size: var(--text-3xl);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+}

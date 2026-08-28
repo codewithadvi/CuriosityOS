@@ -1,0 +1,61 @@
+:root {
+  --bg-void: #0a0a0f;
+  --bg-surface: #111118;
+  --bg-elevated: #1a1a24;
+  --text-primary: #f0eee8;
+  --text-secondary: #9a98a0;
+  --text-muted: #4a4852;
+  --border: #2a2832;
+
+  --brand-accent: #6c63ff;
+  --brand-accent-glow: rgba(108, 99, 255, 0.15);
+
+  /* current page's active domain accent — overridden per-domain */
+  --domain-accent: var(--brand-accent);
+  --domain-glow: var(--brand-accent-glow);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Source Serif 4', serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--domain-accent);
+  color: var(--bg-void);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

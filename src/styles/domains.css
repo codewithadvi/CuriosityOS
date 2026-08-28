@@ -1,0 +1,260 @@
+:root {
+  --domain-machines: #ff6b2b;
+  --domain-machines-glow: rgba(255, 107, 43, 0.15);
+
+  --domain-science: #00d4aa;
+  --domain-science-glow: rgba(0, 212, 170, 0.15);
+
+  --domain-life: #7ddb61;
+  --domain-life-glow: rgba(125, 219, 97, 0.15);
+
+  --domain-space: #a78bfa;
+  --domain-space-glow: rgba(167, 139, 250, 0.15);
+
+  --domain-earth: #f59e0b;
+  --domain-earth-glow: rgba(245, 158, 11, 0.15);
+
+  --domain-history: #dc2626;
+  --domain-history-glow: rgba(220, 38, 38, 0.15);
+
+  --domain-economics: #10b981;
+  --domain-economics-glow: rgba(16, 185, 129, 0.15);
+
+  --domain-politics: #3b82f6;
+  --domain-politics-glow: rgba(59, 130, 246, 0.15);
+
+  --domain-language: #f97316;
+  --domain-language-glow: rgba(249, 115, 22, 0.15);
+
+  --domain-culture: #ec4899;
+  --domain-culture-glow: rgba(236, 72, 153, 0.15);
+
+  --domain-math: #06b6d4;
+  --domain-math-glow: rgba(6, 182, 212, 0.15);
+
+  --domain-body: #f43f5e;
+  --domain-body-glow: rgba(244, 63, 94, 0.15);
+}
+
+/* ============================================================
+   Domain page atmospheres. Each `.theme-*` class is applied to
+   the page wrapper alongside the shared layout. Background,
+   transition timing (1.2s ease, per Domain Aura spec) and any
+   signature decorative element live here.
+   ============================================================ */
+
+.domain-page {
+  position: relative;
+  min-height: 100%;
+  transition: background 1.2s ease;
+}
+
+/* ---------- SPACE — "The Void" ---------- */
+.theme-space {
+  background: radial-gradient(circle at 50% 30%, #0d0b1e 0%, #050509 70%);
+}
+.theme-space .domain-hook {
+  font-optical-sizing: auto;
+  font-variation-settings: 'opsz' 144;
+}
+.theme-space .star-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.theme-space .star-field span {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* ---------- HISTORY — "The Archive" ---------- */
+.theme-history {
+  background: #0f0a08;
+  background-image: linear-gradient(180deg, rgba(220, 38, 38, 0.04), transparent 40%);
+}
+.theme-history::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.theme-history .domain-hook,
+.theme-history .hook-line {
+  font-style: italic;
+}
+.theme-history .topic-card {
+  background: #1a1208;
+  border-left: 3px solid var(--domain-history);
+}
+.theme-history .big-quote-mark {
+  font-family: 'Fraunces', serif;
+  font-size: 8rem;
+  opacity: 0.08;
+  position: absolute;
+  line-height: 1;
+}
+
+/* ---------- LIVING WORLD — "The Field" ---------- */
+.theme-life {
+  background: #050e08;
+}
+.theme-life .domain-hook,
+.theme-life .hook-line {
+  font-style: normal;
+}
+.theme-life .topic-card {
+  border-radius: 16px 8px 16px 8px;
+}
+.theme-life .tag-pill {
+  background: var(--domain-life);
+  color: #06210f;
+}
+.theme-life .data-chip {
+  border-radius: 50% 0 50% 0;
+}
+.theme-life .vine-corner {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 220px;
+  height: 220px;
+  opacity: 0.12;
+  pointer-events: none;
+  background: radial-gradient(circle at 100% 100%, var(--domain-life), transparent 60%);
+}
+
+/* ---------- ECONOMICS — "The Exchange" ---------- */
+.theme-economics {
+  background: #050f0a;
+}
+.theme-economics .domain-hook,
+.theme-economics h1,
+.theme-economics h2 {
+  font-family: 'DM Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+.theme-economics .topic-card {
+  border-radius: 4px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.theme-economics .ticker {
+  font-family: 'DM Mono', monospace;
+  color: var(--domain-economics);
+  white-space: nowrap;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0;
+}
+.theme-economics .ticker span {
+  display: inline-block;
+  padding-right: 3rem;
+  animation: ticker-scroll 22s linear infinite;
+}
+
+/* ---------- LANGUAGE — "The Scriptorium" ---------- */
+.theme-language {
+  background: #0f0905;
+}
+.theme-language .topic-card {
+  color: #e8e0d0;
+}
+.theme-language .script-watermark {
+  position: absolute;
+  font-size: 10rem;
+  opacity: 0.06;
+  right: 1rem;
+  top: 0;
+  pointer-events: none;
+  font-family: 'Fraunces', serif;
+}
+
+/* ---------- MATHEMATICS — "The Proof" ---------- */
+.theme-math {
+  background: #050a0f;
+}
+.theme-math .topic-card {
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-color: var(--bg-surface);
+}
+.theme-math .math-symbol {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 3.5rem;
+  opacity: 0.1;
+  font-family: 'Fraunces', serif;
+  pointer-events: none;
+}
+.theme-math .formula {
+  font-family: 'DM Mono', monospace;
+}
+
+/* ---------- HOW THINGS WORK — "The Workshop" ---------- */
+.theme-machines {
+  background: #0d0905;
+}
+.theme-machines .domain-hook,
+.theme-machines h1 {
+  font-weight: 900;
+}
+.theme-machines .topic-card {
+  border-radius: 4px;
+  border-top: 3px solid var(--domain-machines);
+}
+.theme-machines .dot-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  pointer-events: none;
+  background-image: radial-gradient(var(--text-secondary) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* ---------- BODY & MIND — "The Lab" ---------- */
+.theme-body {
+  background: #0f0508;
+}
+.theme-body .topic-card {
+  border: 1px solid var(--domain-body);
+  border-image: none;
+}
+.theme-body .domain-hook.italic {
+  font-style: italic;
+}
+.theme-body .circuit-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+  background-image: linear-gradient(var(--domain-body) 1px, transparent 1px),
+    linear-gradient(90deg, var(--domain-body) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ---------- Remaining domains (accent + glow only) ---------- */
+.theme-science,
+.theme-earth,
+.theme-politics,
+.theme-culture {
+  background: var(--bg-void);
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
