@@ -119,6 +119,60 @@ export async function explainTopic(query) {
   }
 }
 
+// Word card — the vocabulary section's core payload. Etymology first,
+// then the fun turns: sibling words sharing the root, a mnemonic, and
+// a vivid usage line. Free Dictionary supplies phonetics/audio and
+// Datamuse supplies homophones alongside this (see src/lib/vocab.js).
+export async function getWordCard(word) {
+  const messages = [
+    {
+      role: 'system',
+      content:
+        'You are a playful etymologist. Return ONLY this JSON, no markdown, no backticks:\n' +
+        '{\n' +
+        '  "word": "the word",\n' +
+        '  "one_line": "a vivid one-sentence sense of the word",\n' +
+        '  "root_language": "Latin | Greek | Sanskrit | Arabic | Old English | French | Other",\n' +
+        '  "root_word": "the ancestral root/morpheme",\n' +
+        '  "root_meaning": "what that root literally meant",\n' +
+        '  "story": "2-3 sentence story of how the word travelled from that root to today",\n' +
+        '  "siblings": [{"word": "relative sharing the root", "gloss": "3-6 word meaning"}],\n' +
+        '  "mnemonic": "a short, memorable hook to never forget it",\n' +
+        '  "used_well": "one elegant example sentence"\n' +
+        '}\n' +
+        'siblings: 3-5 real words that genuinely share the same root. Only give etymology you are confident is real.',
+    },
+    { role: 'user', content: `Word: ${word}` },
+  ]
+  const raw = await callGroq(messages, { max_tokens: 900 })
+  return parseTopicJSON(raw)
+}
+
+// Place card — used by the globe. Same teaching voice as explainTopic
+// but shaped around a location.
+export async function explainPlace(placeName) {
+  const messages = [
+    {
+      role: 'system',
+      content:
+        'You are a brilliant geography teacher. For the given place return ONLY this JSON, ' +
+        'no markdown, no backticks:\n' +
+        '{\n' +
+        '  "name": "common name of the place",\n' +
+        '  "hook": "one sentence that makes this place instantly interesting",\n' +
+        '  "shaped_by_land": "2-3 sentences: how geography/terrain/climate shaped life here",\n' +
+        '  "one_era": "2-3 sentences on one pivotal chapter of its history",\n' +
+        '  "fun_facts": ["surprising fact", "second", "third"],\n' +
+        '  "if_you_visited": "one sentence on what would strike a visitor first",\n' +
+        '  "neighbours_note": "one sentence on its relationship with its region"\n' +
+        '}',
+    },
+    { role: 'user', content: `Place: ${placeName}` },
+  ]
+  const raw = await callGroq(messages, { max_tokens: 900 })
+  return parseTopicJSON(raw)
+}
+
 // Rabbit Hole fallback — ConceptNet is the primary source for "Go
 // deeper" (see src/lib/api/conceptnet.js), but its free public API
 // has been unreliable. When it comes back empty, ask Groq directly

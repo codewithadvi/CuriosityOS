@@ -6,7 +6,7 @@ import { domainAccentStyle } from '../data/domains'
 import HookCard from '../components/HookCard'
 import DepthSelector from '../components/DepthSelector'
 import AnalogyBox from '../components/AnalogyBox'
-import MechanismSteps from '../components/MechanismSteps'
+import MechanismSketch from '../components/MechanismSketch'
 import KeyTermsGlossary from '../components/KeyTermsGlossary'
 import FunFactsStrip from '../components/FunFactsStrip'
 import TakeawaysList from '../components/TakeawaysList'
@@ -98,7 +98,7 @@ export default function Topic() {
             {(depth === 'understand' || depth === 'deep_dive') && (
               <div className="flex flex-col gap-6">
                 <AnalogyBox text={data.analogy} terms={termWords} onTermClick={openWord} />
-                <MechanismSteps steps={data.mechanism ?? []} terms={termWords} onTermClick={openWord} />
+                <MechanismSketch steps={data.mechanism ?? []} terms={termWords} onTermClick={openWord} />
                 <KeyTermsGlossary terms={data.key_terms ?? []} onTermClick={openWord} />
                 <FunFactsStrip facts={data.fun_facts} />
                 <TakeawaysList points={data.takeaways} />
