@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { useParams } from 'react-router-dom'
 import { explainTopic } from '../lib/groq'
 import { cacheTopic, getCachedTopic, recordVisit } from '../lib/store'
+import { cleanTopic } from '../lib/cleanTopic'
 import { domainAccentStyle } from '../data/domains'
 import HookCard from '../components/HookCard'
 import DepthSelector from '../components/DepthSelector'
@@ -77,6 +78,7 @@ export default function Topic() {
 
   const wrapperStyle = data ? domainAccentStyle(data.domain) : {}
   const termWords = data?.key_terms?.map((t) => t.term) ?? []
+  const mediaQuery = cleanTopic(query)
 
   return (
     <div className="min-h-full px-6 py-16 relative" style={wrapperStyle}>
@@ -86,7 +88,7 @@ export default function Topic() {
         {status === 'error' && <ErrorCard onRetry={load} />}
         {status === 'success' && data && (
           <div className="flex flex-col gap-8">
-            <TopicHeaderImage topic={query} />
+            <TopicHeaderImage topic={mediaQuery} />
 
             <HookCard hook={data.hook} domain={data.domain} difficulty={data.difficulty} />
             <DepthSelector value={depth} onChange={setDepth} />
@@ -99,11 +101,14 @@ export default function Topic() {
 
             {(depth === 'understand' || depth === 'deep_dive') && (
               <div className="flex flex-col gap-6">
+                <ImageGallery topic={mediaQuery} />
                 <AnalogyBox text={data.analogy} terms={termWords} onTermClick={openWord} />
                 <MechanismSketch steps={data.mechanism ?? []} terms={termWords} onTermClick={openWord} />
                 <KeyTermsGlossary terms={data.key_terms ?? []} onTermClick={openWord} />
                 <FunFactsStrip facts={data.fun_facts} />
                 <TakeawaysList points={data.takeaways} />
+                <VideoEmbed query={data.search_queries?.youtube ?? mediaQuery} />
+                <ResourceLinks searchQueries={data.search_queries} topic={mediaQuery} />
               </div>
             )}
 
@@ -113,16 +118,13 @@ export default function Topic() {
             {depth === 'deep_dive' && (
               <div className="flex flex-col gap-6">
                 <div className="font-mono text-xs" style={{ color: 'var(--domain-accent)' }}>
-                  Go further — visuals, sources &amp; media
+                  Go further — sources, data &amp; maps
                 </div>
-                <ImageGallery topic={query} />
-                <MapCard topic={query} domain={data.domain} />
-                <VideoEmbed query={data.search_queries?.youtube ?? query} />
-                <ResourceLinks searchQueries={data.search_queries} topic={query} />
-                <WikipediaCard topic={query} />
-                <DataChips topic={query} />
-                <BookSuggestions topic={query} />
-                <ResearchPapers topic={query} domain={data.domain} />
+                <MapCard topic={mediaQuery} domain={data.domain} />
+                <WikipediaCard topic={mediaQuery} />
+                <DataChips topic={mediaQuery} />
+                <BookSuggestions topic={mediaQuery} />
+                <ResearchPapers topic={mediaQuery} domain={data.domain} />
               </div>
             )}
 
